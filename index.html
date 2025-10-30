@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control de Producción</title>
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#f0f3f7;
+text-align:center;
+padding-top:40px;
+}
+h1{color:#2b6ea3;}
+</style>
+</head>
+<body>
+
+
+
+<script>
+window.onload = function(){
+
+let operario = prompt("Ingrese el nombre del operario:");
+if(!operario) operario="Sin nombre";
+
+let tipo = prompt("Ingrese el tipo de producto (A, B o C):");
+if(!tipo) tipo="A";
+tipo = tipo.toUpperCase();
+
+let producto="", costo=0;
+switch(tipo){
+case "A": producto="Producto A"; costo=5000; break;
+case "B": producto="Producto B"; costo=7000; break;
+case "C": producto="Producto C"; costo=10000; break;
+default: producto="Producto A"; costo=5000; break;
+}
+
+let registros=[];
+let continuar;
+do{
+let piezas=parseInt(prompt("Ingrese la cantidad producida hoy:"),10);
+if(isNaN(piezas)||piezas<0)piezas=0;
+registros.push(piezas);
+continuar=confirm("¿Registrar otro día?");
+}while(continuar);
+
+let total=0;
+for(let i=0;i<registros.length;i++){
+total+=registros[i];
+}
+
+let rendimiento="";
+if(total<50) rendimiento="Bajo rendimiento";
+else if(total<=100) rendimiento="Rendimiento aceptable";
+else rendimiento="Rendimiento excelente";
+
+let costoTotal=total*costo;
+
+document.open();
+document.write("<h2>Resumen de producción</h2>");
+document.write("<p><b>Operario:</b> "+operario+"</p>");
+document.write("<p><b>Tipo de producto:</b> "+producto+" ("+tipo+")</p>");
+document.write("<p><b>Total de piezas:</b> "+total+"</p>");
+document.write("<p><b>Costo unitario:</b> $"+costo+"</p>");
+document.write("<p><b>Costo total:</b> $"+costoTotal+"</p>");
+document.write("<p><b>Rendimiento:</b> "+rendimiento+"</p>");
+document.write("<h3>Producción por día</h3>");
+for(let i=0;i<registros.length;i++){
+document.write("Día "+(i+1)+": "+registros[i]+" piezas<br>");
+}
+document.close();
+}
+</script>
+
+</body>
+</html>
